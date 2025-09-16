@@ -1,0 +1,46 @@
+{% extends 'userbase.html'%}
+{%block contents%}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CO2 Emissions Dataset</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+    </style>
+</head>
+<body>
+
+<h2>CO2 Emissions Dataset</h2>
+<p>Below is the dataset for CO2 Emissions from vehicles:</p>
+
+<!-- Render the dataset table -->
+<div>
+    {{ df|safe }}
+</div>
+
+</body>
+</html>
+
+{%endblock%}

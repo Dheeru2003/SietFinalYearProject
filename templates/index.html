@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block contents %}
+
+<br><br>
+<div class="container">
+    <h6 align="center" class="text-black fade-in">
+        <p>The automotive industry is a significant contributor to global carbon dioxide (CO2) emissions.</p> 
+        <p>which drive climate change and environmental degradation. By leveraging machine learning,</p>
+        <p>researchers can now predict vehicle emissions more accurately.</p>
+        <!-- This predictive analysis takes into account factors such as vehicle type, engine specifications,  -->
+        <!-- and driving conditions, helping both manufacturers and consumers make informed decisions.
+        Such insights are crucial for reducing carbon footprints and
+        moving toward a more sustainable future in transmission. -->
+    </h6>
+</div>
+<style>
+    .container {
+        margin: 0 auto;
+        max-width: 80%;
+        padding: 20px;
+    }
+
+    .text-black {
+        color: black;
+    }
+
+    /* Animation for fade-in effect */
+    .fade-in {
+        opacity: 0;
+        animation: fadeIn 2s ease-in forwards;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+</style>
+
+{% endblock %}

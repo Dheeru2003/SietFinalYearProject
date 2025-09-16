@@ -1,0 +1,168 @@
+{% extends 'userbase.html'%}
+{%block contents%}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Specifications Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        .form-container h1 {
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .form-group input[type="submit"] {
+            width: auto;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .form-group input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+        .messages {
+            list-style-type: none;
+            padding: 0;
+        }
+        .messages li {
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .messages li.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-color: #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    {% if op %}
+        <div>
+            <center>
+            <h4>Prediction Output:</h4>
+            <h5> CO2 emitted {{ op }} gm/km</h5>
+            </center>
+        </div>
+             {% endif %}
+
+    <div class="form-container">
+        <h1>Vehicle Specifications Form</h1>
+
+        <!-- Add form messages (if any) -->
+        {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+            <li class="{{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        <!-- The form for vehicle input -->
+        <form action="" method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="make">Make:</label>
+                <input type="text" id="make" name="make" required>
+            </div>
+
+            <div class="form-group">
+                <label for="model">Model:</label>
+                <input type="text" id="model" name="model" required>
+            </div>
+
+            <div class="form-group">
+                <label for="vehicle_class">Vehicle Class:</label>
+                <input type="text" id="vehicle_class" name="vehicle_class" required>
+            </div>
+
+            <div class="form-group">
+                <label for="engine_size">Engine Size (L):</label>
+                <input type="number" step="0.1" id="engine_size" name="engine_size" required>
+            </div>
+
+            <div class="form-group">
+                <label for="cylinders">Cylinders:</label>
+                <input type="number" id="cylinders" name="cylinders" required>
+            </div>
+
+            <div class="form-group">
+                <label for="transmission">Transmission:</label>
+                <select id="transmission" name="transmission" required>
+                    <option value="automatic">Automatic</option>
+                    <option value="manual">Manual</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="fuel_type">Fuel Type:</label>
+                <select id="fuel_type" name="fuel_type" required>
+                    <option value="gasoline">Gasoline</option>
+                    <option value="diesel">Diesel</option>
+                    <option value="electric">Electric</option>
+                    <option value="hybrid">Hybrid</option>
+                </select>
+            </div>
+
+            <!-- <div class="form-group">
+                <label for="city_consumption">Fuel Consumption City (L/100 km):</label>
+                <input type="number" step="0.1" id="city_consumption" name="city_consumption" required>
+            </div>
+
+            <div class="form-group">
+                <label for="hwy_consumption">Fuel Consumption Hwy (L/100 km):</label>
+                <input type="number" step="0.1" id="hwy_consumption" name="hwy_consumption" required>
+            </div> -->
+
+            <div class="form-group">
+                <label for="comb_consumption">Fuel Consumption Comb (L/100 km):</label>
+                <input type="number" step="0.1" id="comb_consumption" name="comb_consumption" required>
+            </div>
+
+            <div class="form-group">
+                <label for="comb_mpg">Fuel Consumption Comb (mpg):</label>
+                <input type="number" step="0.1" id="comb_mpg" name="comb_mpg" required>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Submit">
+            </div>
+            <!-- {% if op %}
+        <div>
+            <h4>Prediction Output:</h4>
+            <h5> CO2 emitted {{ op }} gm/km</h5>
+        </div>
+             {% endif %} -->
+        </form>
+
+        <!-- Display the output if available -->
+        
+    </div>
+
+</body>
+</html>
+{% endblock %}

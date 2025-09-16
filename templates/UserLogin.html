@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block contents %}
+
+<style>
+    body {
+        font-family: 'Open Sans', sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    .bg-light {
+        background: #e4e9e0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh; /* Full viewport height for vertical centering */
+    }
+
+    .card {
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        padding: 30px;
+        max-width: 400px;
+        width: 100%; /* Ensures the card is responsive */
+        background-color: white;
+    }
+
+    .card h2 {
+        color: teal;
+        font-weight: bold;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        margin-bottom: 20px;
+    }
+
+    .form-control:focus {
+        border-color: teal;
+        box-shadow: 0 0 5px rgba(0, 128, 128, 0.5);
+    }
+
+    .btn-primary {
+        background-color: teal;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 20px;
+        transition: background-color 0.3s;
+    }
+
+    .btn-primary:hover {
+        background-color: #005c5c;
+    }
+
+    .message {
+        color: green;
+        margin-top: 10px;
+        text-align: center;
+    }
+
+    .footer {
+        background-color: #f1f1f1;
+        padding: 20px;
+        text-align: center;
+        width: 100%;
+    }
+</style>
+
+<section class="bg-light">
+    <div class="card">
+        <h2 class="h4">User Login Form</h2>
+        <form action="{% url 'userhome' %}" method="POST" class="text-primary">
+            {% csrf_token %}
+            <div class="form-group">
+                <input type="text" class="form-control" name="loginid" required placeholder="Enter Login Id">
+            </div>
+            <div class="form-group">
+                <input type="password" class="form-control" name="pswd" required placeholder="Enter Password">
+            </div>
+            <div class="d-flex justify-content-between">
+                <button class="btn btn-primary text-white" type="submit">Login</button>
+                <button class="btn btn-secondary text-white" type="reset">Reset</button>
+            </div>
+            {% if messages %}
+                <div class="message">
+                    {% for message in messages %}
+                        <div>{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </form>
+    </div>
+</section>
+
+<footer class="footer">
+    <p>&copy; 2024 CO2 Emission By Vehicles. All Rights Reserved.</p>
+</footer>
+
+{% endblock %}

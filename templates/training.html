@@ -1,0 +1,33 @@
+{% extends 'userbase.html'%}
+{%block contents%}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Training</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2>Model Training</h2>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary">Train Model</button>
+        </form>
+
+        {% if training_metrics %}
+        <h3 class="mt-4">Training Metrics</h3>
+        <ul>
+            <li>Training RMSE: {{ training_metrics.train_rmse }}</li>
+            <li>Testing RMSE: {{ training_metrics.test_rmse }}</li>
+            <li>R² Score on Training Data: {{ training_metrics.r2_train }}</li>
+            <li>Cross-validated R² Score: {{ training_metrics.lin_r2_score }}</li>
+        </ul>
+        {% endif %}
+
+        {% if error_message %}
+        <div class="alert alert-danger mt-3">{{ error_message }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
+{%endblock%}
